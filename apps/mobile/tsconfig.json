@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-native",
+    "lib": ["es2022"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "allowJs": true,
+    "types": ["react-native"]
+  },
+  "include": ["src/**/*", "index.js", "app.json"],
+  "exclude": ["node_modules", "android", "ios"]
+}

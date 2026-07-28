@@ -1,0 +1,31 @@
+{
+  "name": "labourera",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LabourEra monorepo - scalable startup MVP (web clients, admin, mobile, and shared server)",
+  "workspaces": [
+    "apps/*",
+    "server",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:client": "npm run dev -w apps/client-web",
+    "dev:admin": "npm run dev -w apps/admin-web",
+    "dev:mobile": "npm run dev -w apps/mobile",
+    "dev:server": "npm run dev -w server",
+    "build:packages": "npm run build -w packages/types -w packages/config -w packages/utils",
+    "build:client": "npm run build -w apps/client-web",
+    "build:admin": "npm run build -w apps/admin-web",
+    "build:server": "npm run build -w server",
+    "build": "npm run build:packages && npm run build:client && npm run build:admin && npm run build:server",
+    "lint": "npm run lint --workspaces --if-present",
+    "clean": "rimraf \"**/node_modules\" \"**/dist\" \"**/.next\" \"**/.turbo\""
+  },
+  "devDependencies": {
+    "rimraf": "^5.0.5",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
