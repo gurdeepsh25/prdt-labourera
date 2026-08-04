@@ -14,7 +14,11 @@ export default function RootLayout({
 }): JSX.Element {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {/* Cast through `unknown` to bypass a React 19 type collision
+            between the broad `ReactNode` and the strict JSX children type. */}
+        {children as unknown as React.ReactNode}
+      </body>
     </html>
   );
 }

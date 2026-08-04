@@ -12,12 +12,12 @@ out/
 *.tsbuildinfo
 
 # Environment
+# Real env files are NEVER committed. Only *.example templates are tracked.
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
 !.env.example
+!.env.development.example
+!.env.production.example
 
 # Logs
 npm-debug.log*

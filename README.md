@@ -49,3 +49,31 @@ npm run build
 
 - Node.js >= 20
 - npm >= 10
+
+## Environment Variables
+
+Each app and the server has two template files (committed to git):
+
+- `.env.development.example` — values to copy into `.env` for local dev
+- `.env.production.example` — placeholder values for production deploys
+
+**Real env files are never committed.** Fill them from your secret manager
+(AWS Secrets Manager, Doppler, Vault, etc.) at deploy time.
+
+Convention:
+
+```bash
+# Local dev
+cp server/.env.development.example  server/.env
+cp apps/client-web/.env.development.example  apps/client-web/.env
+cp apps/admin-web/.env.development.example   apps/admin-web/.env
+
+# Production — do this on the deploy host, NOT locally
+cp server/.env.production.example  server/.env.production
+# ... fill in real values from your secret manager ...
+```
+
+Mobile (React Native) does not auto-load `.env` files. Either install
+`react-native-config` later or inject values at build time via
+`buildConfigField` (Android) and `Info.plist` (iOS) — see
+`apps/mobile/.env.development.example` for the trade-offs.
